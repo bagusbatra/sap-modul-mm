@@ -84,9 +84,19 @@ return [
         'file'  => __DIR__ . '/../pages/SourceCodeAnalysisPage.php',
         'auth'  => true,
     ],
+    'code-playground' => [
+        'class' => \BspEngine\Pages\CodePlaygroundPage::class,
+        'file'  => __DIR__ . '/../pages/CodePlaygroundPage.php',
+        'auth'  => true,
+    ],
     'about' => [
         'class' => \BspEngine\Pages\AboutPage::class,
         'file'  => __DIR__ . '/../pages/AboutPage.php',
+        'auth'  => true,
+    ],
+    'admin' => [
+        'class' => \BspEngine\Pages\AdminPage::class,
+        'file'  => __DIR__ . '/../pages/AdminPage.php',
         'auth'  => true,
     ],
     'not-found' => [

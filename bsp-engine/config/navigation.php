@@ -82,6 +82,12 @@ return [
                 'page'  => 'approval-simulator',
             ],
             [
+                'id'    => 'code_playground',
+                'title' => '💻 ABAP Code Playground',
+                'icon'  => '💻',
+                'page'  => 'code-playground',
+            ],
+            [
                 'id'    => 'mm_quiz',
                 'title' => '📝 SAP MM Quiz',
                 'icon'  => '📝',
@@ -107,6 +113,12 @@ return [
                 'page'  => 'pr-list',
             ],
         ],
+    ],
+    [
+        'id'    => 'admin',
+        'title' => '🔧 Admin Panel',
+        'icon'  => '🔧',
+        'page'  => 'admin',
     ],
     [
         'id'    => 'about',
