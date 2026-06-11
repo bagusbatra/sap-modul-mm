@@ -1,0 +1,662 @@
+/* ==========================================================
+   SAP MM Learning Portal — Futuristic Theme
+   ========================================================== */
+
+:root {
+  --bg: #0a0e1a;
+  --bg-alt: #0f1526;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e7ebf5;
+  --text-muted: #93a0bd;
+  --accent: #4fd1ff;
+  --accent-2: #8b5cf6;
+  --accent-3: #34d399;
+  --gradient: linear-gradient(135deg, #4fd1ff 0%, #8b5cf6 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(79, 209, 255, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  --radius: 14px;
+  --shadow-glow: 0 0 0 1px rgba(79, 209, 255, 0.08), 0 8px 30px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(79, 209, 255, 0.10) 0%, transparent 35%),
+    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  opacity: 0;
+}
+
+body.page-loaded {
+  opacity: 1;
+  transition: opacity .5s var(--ease);
+}
+
+.container {
+  max-width: 1240px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #fff;
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar.app-navbar {
+  background: rgba(10, 14, 26, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  padding-top: .85rem;
+  padding-bottom: .85rem;
+  transition: background .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease);
+}
+
+.navbar.app-navbar.scrolled {
+  background: rgba(10, 14, 26, 0.85);
+  border-bottom-color: var(--border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+}
+
+.app-navbar .navbar-brand {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.app-navbar .navbar-brand i {
+  -webkit-text-fill-color: var(--accent);
+  color: var(--accent);
+}
+
+.app-navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: .92rem;
+  padding: .5rem 1rem !important;
+  border-radius: 999px;
+  transition: all .2s ease;
+}
+
+.app-navbar .nav-link:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.app-navbar .nav-link.active {
+  color: var(--bg);
+  background: var(--gradient);
+  font-weight: 600;
+}
+
+.app-navbar .navbar-toggler {
+  border-color: var(--border);
+}
+
+.app-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Search box in navbar */
+.app-search {
+  position: relative;
+}
+
+.app-search input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: .45rem 1rem .45rem 2.25rem;
+  min-width: 220px;
+}
+
+.app-search input:focus {
+  background: var(--surface-strong);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 .2rem rgba(79, 209, 255, 0.15);
+}
+
+.app-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.app-search i {
+  position: absolute;
+  left: .85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.app-search button {
+  display: none;
+}
+
+/* ---------------- Layout ---------------- */
+main {
+  min-height: 70vh;
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  position: relative;
+  padding: 4rem 2.5rem;
+  border-radius: 24px;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at top left, black 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  position: relative;
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+}
+
+.hero .gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  position: relative;
+  color: var(--text-muted);
+  max-width: 640px;
+  font-size: 1.05rem;
+}
+
+.hero .badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .35rem .9rem;
+  font-size: .8rem;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------------- Cards ---------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-header {
+  padding: .85rem 1.25rem;
+}
+
+.section-title {
+  margin-top: 2.5rem;
+}
+
+.section-title:first-child {
+  margin-top: 0;
+}
+
+.card.feature-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-glow);
+}
+
+.card.feature-card .icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: .85rem;
+}
+
+.card-header {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-body pre {
+  color: var(--text);
+  background: rgba(0,0,0,.25);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  font-size: .85rem;
+}
+
+/* ---------------- Stat cards ---------------- */
+.stat-card {
+  text-align: center;
+  padding: 1.75rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.stat-card:hover::after {
+  opacity: .06;
+}
+
+.stat-card .stat-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+}
+
+.stat-card .stat-label {
+  color: var(--text-muted);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  position: relative;
+}
+
+/* ---------------- Tables ---------------- */
+.table-modern {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  border-collapse: separate;
+  border-spacing: 0 .5rem;
+}
+
+.table-modern thead th {
+  border: none;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  font-weight: 600;
+  padding-bottom: .5rem;
+}
+
+.table-modern tbody tr {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all .2s ease;
+}
+
+.table-modern tbody tr:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  transform: scale(1.005);
+}
+
+.table-modern tbody td {
+  border: none;
+  padding: .85rem 1rem;
+  vertical-align: middle;
+}
+
+.table-modern tbody tr td:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.table-modern tbody tr td:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.code-chip {
+  display: inline-block;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: .15rem .55rem;
+  font-weight: 600;
+  font-size: .85rem;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-primary {
+  background: var(--gradient);
+  border: none;
+  color: #06121f;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: .45rem 1.25rem;
+  transition: all .2s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  filter: brightness(1.1);
+  color: #06121f;
+  box-shadow: 0 0 0 .2rem rgba(79, 209, 255, 0.2);
+}
+
+.btn-outline-secondary {
+  border-color: var(--border-strong);
+  color: var(--text);
+  border-radius: 999px;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-sm {
+  font-size: .8rem;
+}
+
+/* ---------------- Badges ---------------- */
+.badge {
+  font-weight: 500;
+  border-radius: 999px;
+  letter-spacing: .02em;
+}
+
+.badge.bg-secondary {
+  background: var(--surface-strong) !important;
+  border: 1px solid var(--border);
+  color: var(--text-muted) !important;
+}
+
+.badge.bg-primary {
+  background: var(--gradient-soft) !important;
+  border: 1px solid var(--border);
+  color: var(--accent) !important;
+  font-family: "JetBrains Mono", monospace;
+}
+
+a.badge.bg-primary {
+  transition: all .2s ease;
+}
+
+a.badge.bg-primary:hover {
+  border-color: var(--accent);
+  color: #fff !important;
+}
+
+/* ---------------- Breadcrumb ---------------- */
+.breadcrumb {
+  background: transparent;
+  font-size: .85rem;
+}
+
+.breadcrumb-item a {
+  color: var(--text-muted);
+}
+
+.breadcrumb-item.active {
+  color: var(--text);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--text-muted);
+}
+
+/* ---------------- Lists ---------------- */
+.list-group-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px !important;
+  margin-bottom: .5rem;
+  transition: all .2s ease;
+}
+
+.list-group-item-action:hover {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+/* ---------------- Section titles ---------------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title .bar {
+  width: 6px;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--gradient);
+}
+
+/* ---------------- Progress ---------------- */
+.progress {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: var(--gradient);
+  color: #06121f;
+  font-weight: 600;
+}
+
+/* ---------------- Forms ---------------- */
+.form-control, .form-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.form-control:focus, .form-select:focus {
+  background: var(--surface-strong);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 .2rem rgba(79, 209, 255, 0.15);
+}
+
+/* ---------------- Footer ---------------- */
+.app-footer {
+  background: rgba(10, 14, 26, 0.85);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+
+.app-footer a {
+  color: var(--text-muted);
+}
+
+.app-footer a:hover {
+  color: var(--accent);
+}
+
+/* ---------------- Alerts ---------------- */
+.alert-info {
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+}
+
+/* ---------------- Misc ---------------- */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+::selection {
+  background: rgba(79, 209, 255, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* ---------------- Scroll-reveal animation ---------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover already has transform; combine smoothly */
+.card.feature-card.reveal.is-visible:hover,
+.table-modern tbody tr.reveal.is-visible:hover {
+  transition: opacity .7s var(--ease), transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), background .2s var(--ease);
+}
+
+/* ---------------- Button ripple ---------------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: ripple-anim .6s var(--ease);
+}
+
+@keyframes ripple-anim {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------------- Reduced motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .reveal,
+  .card,
+  .navbar.app-navbar,
+  .list-group-item,
+  .btn {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
