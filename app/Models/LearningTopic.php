@@ -12,5 +12,6 @@ class LearningTopic extends Model
         'slug',
         'content',
         'order',
+        'category_order',
     ];
 }

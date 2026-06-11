@@ -27,8 +27,30 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('learning.*') ? 'active' : '' }}" href="{{ route('learning.index') }}">Learning</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('tcodes.*') ? 'active' : '' }}" href="{{ route('tcodes.index') }}">TCode</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('tables.*') ? 'active' : '' }}" href="{{ route('tables.index') }}">Tables</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('tcodes.*') || request()->routeIs('tables.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-database"></i> Data</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item {{ request()->routeIs('tcodes.*') ? 'active' : '' }}" href="{{ route('tcodes.index') }}"><i class="bi bi-terminal"></i> TCode</a></li>
+                            <li><a class="dropdown-item {{ request()->routeIs('tables.*') ? 'active' : '' }}" href="{{ route('tables.index') }}"><i class="bi bi-table"></i> Tables</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('flow.*') || request()->routeIs('integration.*') || request()->routeIs('erd.*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-diagram-3"></i> Diagram</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item {{ request()->routeIs('flow.*') ? 'active' : '' }}" href="{{ route('flow.index') }}"><i class="bi bi-diagram-3"></i> Flow</a></li>
+                            <li><a class="dropdown-item {{ request()->routeIs('integration.*') ? 'active' : '' }}" href="{{ route('integration.index') }}"><i class="bi bi-diagram-2"></i> Integrasi</a></li>
+                            <li><a class="dropdown-item {{ request()->routeIs('erd.*') ? 'active' : '' }}" href="{{ route('erd.index') }}"><i class="bi bi-database"></i> ERD</a></li>
+                        </ul>
+                    </li>
+                    @auth
+                        @if (Auth::user()->is_admin)
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                                    <i class="bi bi-gear"></i> Admin
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
                 <form class="d-flex app-search" role="search" action="{{ route('search') }}" method="get">
                     <i class="bi bi-search"></i>
@@ -56,6 +78,9 @@
                 <a href="{{ route('learning.index') }}">Learning</a>
                 <a href="{{ route('tcodes.index') }}">TCode</a>
                 <a href="{{ route('tables.index') }}">Tables</a>
+                <a href="{{ route('flow.index') }}">Flow</a>
+                <a href="{{ route('integration.index') }}">Integrasi</a>
+                <a href="{{ route('erd.index') }}">ERD</a>
             </span>
         </div>
     </footer>

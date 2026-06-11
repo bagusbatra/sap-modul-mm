@@ -23,5 +23,17 @@
     </div>
 </div>
 
-<a href="{{ route('learning.index') }}" class="btn btn-outline-secondary mt-3"><i class="bi bi-arrow-left"></i> Kembali ke Learning</a>
+<div class="d-flex justify-content-between align-items-center mt-4 gap-2 flex-wrap">
+    @if ($prevTopic)
+        <a href="{{ route('learning.show', $prevTopic->slug) }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Sebelumnya: {{ $prevTopic->title }}</a>
+    @else
+        <div></div>
+    @endif
+    <a href="{{ route('learning.index') }}" class="btn btn-outline-primary"><i class="bi bi-grid"></i> Semua Materi</a>
+    @if ($nextTopic)
+        <a href="{{ route('learning.show', $nextTopic->slug) }}" class="btn btn-primary">Lanjut Materi: {{ $nextTopic->title }} <i class="bi bi-arrow-right"></i></a>
+    @else
+        <a href="{{ route('learning.index') }}" class="btn btn-success">Selesai <i class="bi bi-check-circle"></i></a>
+    @endif
+</div>
 @endsection
